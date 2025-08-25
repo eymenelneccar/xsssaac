@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(248, 24%, 98%);
+  --foreground: hsl(210, 25%, 7%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(210, 25%, 7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 25%, 7%);
+  --primary: hsl(239, 85%, 67%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(258, 90%, 66%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(159, 100%, 36%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 97%);
+  --ring: hsl(239, 85%, 67%);
+  --radius: 0.75rem;
+  
+  /* Custom colors from design */
+  --studyai-primary: hsl(239, 85%, 67%);
+  --studyai-secondary: hsl(258, 90%, 66%);
+  --studyai-accent: hsl(159, 100%, 36%);
+  --studyai-dark: hsl(210, 33%, 18%);
+  --studyai-gray-50: hsl(210, 40%, 98%);
+  --studyai-gray-100: hsl(214, 32%, 96%);
+  --studyai-gray-200: hsl(214, 32%, 91%);
+  --studyai-gray-300: hsl(215, 20%, 82%);
+  --studyai-gray-400: hsl(215, 16%, 58%);
+  --studyai-gray-500: hsl(215, 16%, 47%);
+  --studyai-gray-600: hsl(215, 19%, 35%);
+  --studyai-gray-700: hsl(215, 25%, 27%);
+  --studyai-gray-800: hsl(210, 33%, 18%);
+  --studyai-gray-900: hsl(210, 40%, 11%);
+}
+
+.dark {
+  --background: hsl(210, 40%, 11%);
+  --foreground: hsl(210, 40%, 96%);
+  --card: hsl(210, 33%, 18%);
+  --card-foreground: hsl(210, 40%, 96%);
+  --popover: hsl(210, 33%, 18%);
+  --popover-foreground: hsl(210, 40%, 96%);
+  --primary: hsl(239, 85%, 67%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(258, 90%, 66%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(215, 25%, 27%);
+  --muted-foreground: hsl(215, 16%, 58%);
+  --accent: hsl(159, 100%, 36%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 25%, 27%);
+  --input: hsl(215, 19%, 35%);
+  --ring: hsl(239, 85%, 67%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, var(--studyai-primary), var(--studyai-secondary));
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar-shadow {
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, var(--studyai-accent), hsl(159, 100%, 31%));
+  }
+
+  .nav-item.active {
+    @apply text-primary border-r-2 border-primary;
+    background-color: hsl(var(--primary) / 0.1);
+  }
+
+  .nav-item {
+    @apply text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground transition-colors;
+  }
+  .btn-primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground transition-colors;
+  }
+  .btn-secondary:hover {
+    background-color: hsl(var(--secondary) / 0.9);
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground transition-colors;
+  }
+  .btn-accent:hover {
+    background-color: hsl(var(--accent) / 0.9);
+  }
+
+  .highlight-selection {
+    @apply bg-yellow-200 cursor-pointer hover:bg-yellow-300 transition-colors;
+  }
+
+  .file-upload-area {
+    @apply border-2 border-dashed border-gray-300 hover:border-primary transition-colors;
+  }
+  .file-upload-area:hover {
+    background-color: hsl(var(--primary) / 0.05);
+  }
+
+  .stats-card {
+    @apply bg-white rounded-xl shadow-sm p-6 border border-gray-200 card-hover transition-all duration-300;
+  }
+
+  .reminder-urgent {
+    @apply border-l-4 border-red-500 bg-red-50;
+  }
+
+  .reminder-medium {
+    @apply border-l-4 border-yellow-500 bg-yellow-50;
+  }
+
+  .reminder-low {
+    @apply border-l-4 border-blue-500 bg-blue-50;
+  }
+
+  .difficulty-easy {
+    @apply border-green-200 bg-green-50 hover:border-green-300;
+  }
+
+  .difficulty-medium {
+    @apply border-yellow-200 bg-yellow-50 hover:border-yellow-300;
+  }
+
+  .difficulty-hard {
+    @apply border-red-200 bg-red-50 hover:border-red-300;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply inline-block w-4 h-4 border-2 border-current border-r-transparent rounded-full animate-spin;
+}
+
+/* PDF viewer styles */
+.pdf-viewer {
+  @apply bg-gray-100 rounded-b-xl relative overflow-hidden;
+}
+
+.pdf-page {
+  @apply bg-white rounded shadow-md overflow-y-auto;
+}
+
+.text-selection {
+  @apply absolute pointer-events-none;
+  background: rgba(255, 255, 0, 0.3);
+  border: 1px solid rgba(255, 255, 0, 0.6);
+}
+
+/* AI assistant panel */
+.ai-panel {
+  @apply bg-white rounded-xl shadow-sm border border-gray-200;
+}
+
+.ai-response {
+  @apply bg-blue-50 rounded-lg p-4 mb-4;
+}
+
+.ai-response.translate {
+  @apply bg-blue-50;
+}
+
+.ai-response.summarize {
+  @apply bg-green-50;
+}
+
+/* Flashcard styles */
+.flashcard {
+  @apply bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 text-center border border-purple-200 cursor-pointer transition-transform hover:scale-105;
+}
+
+.flashcard.flipped {
+  @apply from-green-50 to-green-100 border-green-200;
+}
+
+/* Quiz styles */
+.quiz-option {
+  @apply flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-primary cursor-pointer transition-colors;
+}
+
+.quiz-option.selected {
+  @apply border-primary;
+  background-color: hsl(var(--primary) / 0.05);
+}
+
+.quiz-option.correct {
+  @apply border-green-500 bg-green-50;
+}
+
+.quiz-option.incorrect {
+  @apply border-red-500 bg-red-50;
+}
+
+/* Audio player styles */
+.audio-player {
+  @apply flex items-center space-x-4 p-4 bg-gray-50 rounded-lg;
+}
+
+.audio-controls {
+  @apply flex items-center space-x-2;
+}
+
+.play-button {
+  @apply p-3 bg-green-100 text-green-600 rounded-full hover:bg-green-200 transition-colors;
+}
+
+/* Folder styles */
+.folder-card {
+  @apply p-6 border border-gray-200 rounded-xl hover:border-primary hover:shadow-md transition-all cursor-pointer;
+}
+
+.folder-create {
+  @apply border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-primary transition-colors cursor-pointer;
+}
+.folder-create:hover {
+  background-color: hsl(var(--primary) / 0.05);
+}
+
+/* Modal styles */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4;
+}
+
+.modal-content {
+  @apply bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden;
+}
+
+/* Progress bar animations */
+.progress-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
